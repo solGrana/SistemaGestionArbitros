@@ -1,7 +1,10 @@
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
+# Por defecto se lee ".env". Para desarrollo local se puede apuntar a otro
+# archivo con la variable ENV_FILE (ej: ENV_FILE=.env.local), así no se toca
+# el .env que apunta a la base de producción. Ver scripts/run_local.ps1.
+load_dotenv(os.getenv("ENV_FILE", ".env"))
 
 ENVIRONMENT                  = os.getenv("ENVIRONMENT", "development")
 DATABASE_URL                 = os.getenv("DATABASE_URL", "sqlite:///./arbitros.db")
