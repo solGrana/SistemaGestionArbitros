@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "App local (Postgres local)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
+      "python": "${workspaceFolder}/venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      // IMPORTANTE: por defecto VS Code carga ".env" (base de PRODUCCIÓN en Railway).
+      // Se fuerza ".env.local" para usar la base local.
+      "envFile": "${workspaceFolder}/.env.local",
+      "env": { "ENV_FILE": ".env.local" },
+      "jinja": true,
+      "justMyCode": true
+    }
+  ]
+}
